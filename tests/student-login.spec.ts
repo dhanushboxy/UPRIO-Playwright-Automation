@@ -22,15 +22,19 @@ const loginTestData = [
         password: 'Password123',
         expectedMessage: 'Your username is invalid!',
         shouldLogin: false
+    },
+    {
+        scenario: 'Invalid username and password',
+        username: 'wronguser',
+        password: 'WrongPassword123',
+        expectedMessage: 'Your username is invalid!',
+        shouldLogin: false
     }
 ];
 
 for (const data of loginTestData) {
-
     test(`Login test - ${data.scenario}`, async ({ loginPage, page }) => {
-
         await loginPage.navigateToLoginPage();
-
         await loginPage.login(data.username, data.password);
 
         if (data.shouldLogin) {
